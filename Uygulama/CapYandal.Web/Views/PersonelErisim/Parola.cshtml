@@ -1,0 +1,16 @@
+@model CapYandal.Web.Models.PersonelParolaOnayModeli
+@{ ViewData["Title"] = "Personel erişim doğrulama"; ViewData["HideAccountNav"] = true; }
+<section class="account-box" aria-labelledby="personel-parola-basligi">
+    <h1 id="personel-parola-basligi">Şifrenizi belirleyin</h1>
+    <p>8–20 karakter; büyük harf, küçük harf, rakam ve özel karakter kullanın. Şifreniz e-postayla gönderilmez.</p>
+    <form asp-action="Onayla" method="post" novalidate>
+        <partial name="_TekFormHatasi" />
+        <input asp-for="UserId" type="hidden" /><input asp-for="RequestId" type="hidden" /><input asp-for="Token" type="hidden" />
+        <div class="form-field"><label asp-for="YeniParola"></label><input type="password" id="YeniParola" name="YeniParola" autocomplete="new-password" /></div>
+        <div class="form-field"><label asp-for="YeniParolaTekrar"></label><input type="password" id="YeniParolaTekrar" name="YeniParolaTekrar" autocomplete="new-password" /></div>
+        <partial name="_ParolaGoster" model='@("YeniParola YeniParolaTekrar")' />
+        <button type="submit" class="primary-button">Şifreyi kaydet</button>
+    </form>
+    <a asp-controller="Hesap" asp-action="Giris">Giriş ekranına dön</a>
+</section>
+@section Scripts { <script src="~/js/password-visibility.js" asp-append-version="true" defer></script> }

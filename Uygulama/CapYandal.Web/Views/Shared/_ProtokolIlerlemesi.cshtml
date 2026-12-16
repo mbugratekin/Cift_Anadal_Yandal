@@ -1,0 +1,146 @@
+@model CapYandal.Web.Services.DersKaydi.ProgramProtokolGorunumu
+@using System.Globalization
+@using CapYandal.Web.Security
+@functions {
+    string Akts(decimal value) => value.ToString("0.##", CultureInfo.GetCultureInfo("tr-TR"));
+}
+<section class="protocol-progress" aria-labelledby="protokol-baslik">
+    <h2 id="protokol-baslik">Protokole Göre Ders Takibi</h2>
+    @if (TempData["ProgramProtokoluSonucu"] is string mesaj) { <p role="status">@mesaj</p> }
+
+    @if (Model.Kayit is null)
+    {
+        <p class="protocol-empty-note">Bu öğrenci için doğrulanmış bir protokol sürümü henüz atanmadı. Onaylı dönem dersleri ve toplamları yukarıdaki tablolardan izlenir.</p>
+        @if (Model.KisiselProtokolGirilebilir && User.IsInRole(UygulamaRolleri.Koordinator))
+        {
+            <details class="protocol-assign-panel">
+                <summary>Protokol sürümü ata veya imzalı protokol gir</summary>
+                <div class="protocol-assign-body">
+                    @if (Model.Atanabilir.Count > 0)
+                    {
+                        <form method="post" asp-controller="ProgramProtokolu" asp-action="Ata" class="protocol-form" data-protokol-form>
+                            <input type="hidden" name="programId" value="@Model.ProgramId" />
+                            <div class="protocol-form-grid">
+                                <label>İmzalanan protokol sürümü
+                                    <select name="surum" required>
+                                        <option value="">Belgedeki sürümü seçin</option>
+                                        @foreach (var aday in Model.Atanabilir)
+                                        {
+                                            <option value="@aday.Surum">@aday.Ad (@aday.Tarih)</option>
+                                        }
+                                    </select>
+                                </label>
+                                <label>İmzalı öğrenci protokolünün dayanağı
+                                    <input name="dayanak" required maxlength="500" placeholder="Örn. imza tarihi ve kayıt numarası" />
+                                </label>
+                            </div>
+                            <div class="protocol-form-actions">
+                                <button class="primary-button" type="submit">Doğrulanan protokolü kaydet</button>
+                            </div>
+                            <p data-protokol-sonuc role="alert" hidden></p>
+                        </form>
+                    }
+                    <details class="protocol-manual-entry">
+                        <summary>Listede olmayan imzalı protokolü manuel gir</summary>
+                        <p class="protocol-manual-note">Öğrencinin imzalı belgesindeki satırları her satıra bir kayıt olacak şekilde girin. Kaydedilen sürüm bu programa bağlı kalır.</p>
+                        <form method="post" asp-controller="ProgramProtokolu" asp-action="Ata" class="protocol-form" data-protokol-form>
+                            <input type="hidden" name="programId" value="@Model.ProgramId" />
+                            <input type="hidden" name="surum" value="kisisel" />
+                            <div class="protocol-form-grid">
+                                <label>Belge adı<input name="BelgeAdi" required maxlength="150" placeholder="Örn. EEM – Bilgisayar ÇAP Protokolü" /></label>
+                                <label>Belge tarihi veya sürümü<input name="BelgeSurumu" required maxlength="80" placeholder="Örn. 2026-11" /></label>
+                                <label>İmzalı belgenin dayanağı<input name="dayanak" required maxlength="500" placeholder="Örn. imza tarihi ve kayıt numarası" /></label>
+                                <label>Belgede yazan toplam AKTS<input name="ToplamAkts" required inputmode="decimal" placeholder="Örn. 136" /></label>
+                            </div>
+                            <label>Zorunlu dersler
+                                <small>Her satırda: ders kodu | ders adı | AKTS</small>
+                                <textarea name="ZorunluDersler" rows="4" maxlength="24000" placeholder="3301156 | Bilgisayar Mühendisliğine Giriş | 4"></textarea>
+                            </label>
+                            <label>Seçmeli ders yuvaları
+                                <small>Her satırda: yarıyıl | teknik veya sosyal | adet | her birinin AKTS değeri</small>
+                                <textarea name="SecmeliYuvalar" rows="2" maxlength="3000" placeholder="7 | teknik | 2 | 4"></textarea>
+                            </label>
+                            <label>Muafiyet dipnotları (isteğe bağlı)
+                                <small>Her satırda: dipnot no | kaynak ders kodu | hedef ders kodu (seçmeli ise yarıyıl ve tür ekleyin)</small>
+                                <textarea name="Muafiyetler" rows="2" maxlength="14000"></textarea>
+                            </label>
+                            <details class="protocol-manual-help">
+                                <summary>Birlikte kullanılamayan muafiyetler ve dersin açılması şartı</summary>
+                                <p>Gerekirse dipnot satırının son alanlarını da doldurun:</p>
+                                <p><code>Dipnot no | kaynak ders kodu | hedef ders kodu | yarıyıl | tür | tek hak grubu | açılış</code></p>
+                                <p>Zorunlu ders için yarıyıl ve tür alanlarını boş bırakın. Birlikte kullanılamayan satırlarda aynı grup kodunu yazın. Açılış şartı varsa son alana “açılış” yazın.</p>
+                            </details>
+                            <div class="protocol-form-actions">
+                                <button class="primary-button" type="submit">İmzalı protokolü kaydet</button>
+                            </div>
+                            <p data-protokol-sonuc role="alert" hidden></p>
+                        </form>
+                    </details>
+                </div>
+            </details>
+        }
+    }
+    else if (Model.Belge is { } belge && Model.Ozet is { } ozet)
+    {
+        <div class="protocol-summary">
+            <p><strong>@belge.Ad (@belge.Tarih)</strong></p>
+            @if (Model.Kayit.ProtokolSurumu != "eem-bilgisayar-20261104" ||
+                 Model.Kayit.Dayanak != "Sentetik sunum öğrencisi için örnek protokol")
+            {
+                <p>Dayanak: @Model.Kayit.Dayanak</p>
+            }
+            <p><strong>@ozet.TamamlananDers / @ozet.Satirlar.Count</strong> yükümlülük tamamlandı, <strong>@(ozet.Satirlar.Count - ozet.TamamlananDers)</strong> kaldı.
+                Tamamlanan <strong>@Akts(ozet.TamamlananAkts) AKTS</strong>, kalan <strong>@Akts(ozet.KalanAkts) AKTS</strong>.</p>
+        </div>
+        <div class="profile-table-scroll" role="region" aria-label="Protokol ders tablosu" tabindex="0">
+            <table class="program-information protocol-table">
+                <thead><tr><th scope="col">Protokol yükümlülüğü</th><th scope="col">AKTS</th><th scope="col">Durum</th></tr></thead>
+                <tbody>
+                @foreach (var item in ozet.Satirlar)
+                {
+                    <tr>
+                        <th scope="row">@item.Ad</th><td>@Akts(item.Akts)</td>
+                        <td>
+                            @if (item.Tamamlayan is null) { <span>Henüz tamamlanmadı</span> }
+                            else if (item.DipnotNo is int no) { <span class="protocol-status-done">Muaf — @item.Tamamlayan (Dipnot @no)</span> }
+                            else { <span class="protocol-status-done">Tamamlandı — @item.Tamamlayan</span> }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (belge.Dipnotlar.Length > 0)
+        {
+            <details>
+                <summary>Muafiyet dipnotları</summary>
+                <ul>
+                    @foreach (var dipnot in belge.Dipnotlar)
+                    {
+                        <li>Dipnot @dipnot.No: @dipnot.KaynakKod → @dipnot.HedefKod
+                            @if (dipnot.Yariyil is int yariyil) { <span>(@yariyil. yarıyıl @(dipnot.YuvaTuru == CapYandal.Web.Data.Entities.DersTuru.Sosyal ? "sosyal" : "teknik") seçmeli)</span> }
+                            @if (dipnot.AcilisDogrulamasiGerekli) { <span>(Dersin ilgili dönemde açılması şartıyla)</span> }
+                        </li>
+                    }
+                </ul>
+                @foreach (var grup in belge.Dipnotlar.Where(x => x.TekHakGrubu is not null).GroupBy(x => x.TekHakGrubu))
+                {
+                    <p>@string.Join(" ve ", grup.Select(x => x.No)) numaralı dipnotlardan yalnızca biri uygulanabilir.</p>
+                }
+            </details>
+        }
+        @if (ozet.Inceleme.Count > 0)
+        {
+            <p><strong>Koordinatör incelemesi gerekiyor</strong></p>
+            @if (User.IsInRole(UygulamaRolleri.Koordinator) && belge.Dipnotlar.Any(x => x.AcilisDogrulamasiGerekli))
+            {
+                <p>Açılış şartı gerçekten karşılandıysa, muafiyet onayının gerekçesine ayrı satırda “Dersin ilgili dönemde açıldığı doğrulandı.” yazın.</p>
+            }
+            <ul>@foreach (var uyari in ozet.Inceleme) { <li>@uyari</li> }</ul>
+        }
+    }
+    else
+    {
+        <p>Kayıtlı protokol sürümü okunamadı. Protokole göre kalan ders ve AKTS hesaplanamıyor.</p>
+    }
+</section>

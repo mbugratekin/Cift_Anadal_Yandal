@@ -1,0 +1,98 @@
+@model CapYandal.Web.Models.PanelModel
+@{ ViewData["Title"] = "Akademik Koşullar"; var kapi = Model.KayitKapisi!; var yonetebilir = User.IsInRole(CapYandal.Web.Security.UygulamaRolleri.Koordinator); }
+<link rel="stylesheet" href="~/css/akademik-kosullar.css" asp-append-version="true" />
+<section class="panel-content documents-workspace academic-page" aria-labelledby="panel-sayfa-basligi">
+    <section class="registration-section academic-term-section" aria-labelledby="islem-donemi-basligi">
+        <h2 id="islem-donemi-basligi">Akademik Dönem ve Ders Kaydı</h2>
+        @if (TempData["Basari"] is string donemMesaji) { <p role="status">@donemMesaji</p> }
+        @if (TempData["Hata"] is string donemHatasi) { <p role="alert">@donemHatasi</p> }
+        @if(!yonetebilir) {
+            @if(ViewData["IslemDonemi"] is CapYandal.Web.Models.IslemDonemiModel readPeriod) { <p>Akademik dönem: <strong>@readPeriod.Ad</strong></p> }
+        } else {
+        @if (ViewData["IslemDonemi"] is CapYandal.Web.Models.IslemDonemiModel islem)
+        {
+        <div class="academic-period-layout">
+        <div class="academic-term-editor">
+            <div class="document-category-content current-academic-period">
+                <span class="current-period-badge">Etkin dönem <strong>@islem.Ad</strong></span>
+                <div class="period-switch-actions">
+                @if (islem.Onceki is { } onceki)
+                {
+                    <form asp-controller="DonemYonetimi" asp-action="Ilerlet" method="post" class="period-management-form">
+                        <input type="hidden" name="id" value="@islem.Id" /><input type="hidden" name="surum" value="@islem.Surum" />
+                        <details>
+                            <summary aria-label="Önceki döneme dönüşü göster" class="primary-button">←</summary>
+                            <div class="period-action-panel">
+                                <p>Önceki dönem <strong>@onceki</strong></p>
+                                <p class="period-hint">Dönüş için mevcut dönemin ders kaydı kapalı olmalı ve döneme bağlı işlem bulunmamalıdır.</p>
+                                <label>Gerekçe <textarea name="gerekce" required minlength="5" maxlength="500" rows="2"></textarea></label>
+                                <button type="submit" class="primary-button" name="secim" value="onceki">Önceki döneme dön</button>
+                            </div>
+                        </details>
+                    </form>
+                }
+                <form asp-controller="DonemYonetimi" asp-action="Ilerlet" method="post" class="period-management-form">
+                    <input type="hidden" name="id" value="@islem.Id" /><input type="hidden" name="surum" value="@islem.Surum" />
+                    <details>
+                        <summary aria-label="Sonraki döneme geçişi göster" class="primary-button">→</summary>
+                        <div class="period-action-panel">
+                            <p>Sonraki dönem <strong>@islem.Sonraki</strong></p>
+                            <button type="submit" class="primary-button" name="secim" value="sonraki">Sonraki döneme geç</button>
+                        </div>
+                    </details>
+                </form>
+                </div>
+            </div>
+        </div>
+        <div class="document-category-content registration-control">
+                <strong class="registration-status @(kapi.AcikMi ? "is-open" : "is-closed")">Ders kaydı: @(kapi.AcikMi ? "Açık" : "Kapalı")</strong>
+                <form asp-controller="KayitKapisi" asp-action="Kaydet" method="post" class="registration-row registration-command">
+                    <input type="hidden" name="Yil" value="@kapi.Yil" /><input type="hidden" name="Yariyil" value="@kapi.Yariyil" />
+                    <input type="hidden" name="Niyet" value="@(kapi.AcikMi ? 2 : 1)" /><input type="hidden" name="Surum" value="@kapi.Surum" />
+                    <label>Başlangıç<input name="Baslangic" type="datetime-local" step="60" value="@kapi.Baslangic" readonly="@kapi.AcikMi" /></label>
+                    <label>Bitiş<input name="Bitis" type="datetime-local" step="60" value="@kapi.Bitis" /></label>
+                    <div class="registration-buttons"><button type="submit" class="document-upload">@(kapi.AcikMi ? "Ders Kaydını Kapat" : "Ders Kaydını Aç")</button><button type="button" class="registration-clear">Temizle</button></div>
+                </form>
+                <p class="registration-message" role="alert"></p>
+        </div>
+        </div>
+        }
+        else { <p>İşlem dönemi henüz tanımlanmamış.</p> }
+        }
+    </section>
+    @if (yonetebilir && ViewData["SecmeliKontenjan"] is SecmeliKontenjanPaneli kontenjan) { <partial name="_SecmeliKontenjan" model="kontenjan" /> }
+    <partial name="_MufredatYonetimi" model="Model" />
+    <section class="rules-section" aria-labelledby="kosul-basligi" id="academic-rules"
+             data-write="@(yonetebilir ? "true" : "false")" data-read-url="@Url.Action("Oku", "AkademikKosul")"
+             data-save-url="@Url.Action("Kaydet", "AkademikKosul")">
+        <h2 id="kosul-basligi">ÇAP / Yan Dal Koşulları</h2>
+        <div class="rule-tabs" aria-label="Program koşulları"><button type="button" data-program="1" aria-pressed="true">ÇAP</button><button type="button" data-program="2" aria-pressed="false">Yan Dal</button></div>
+        <form id="academic-rules-form" novalidate>
+            @if (yonetebilir) { @Html.AntiForgeryToken() }
+            <select id="numeric-curricula" hidden aria-hidden="true" disabled>
+                @foreach (var item in Model.Sablonlar)
+                { <option value="@item.Id" data-active="@(item.EtkinMi ? "true" : "false")" data-program="@(item.Program == "ÇAP" ? 1 : 2)">@MufredatGorunumu.Kapsam(item.Program, item.AnaDal, item.MufredatAdi)</option> }
+            </select>
+            <div id="academic-rule-editor" class="academic-rule-editor" hidden aria-label="Koşul ekleme ve düzenleme"></div>
+            <div class="rules-scroll"><table class="rules-table unified-rules-table">
+                <thead><tr><th scope="col">Koşul</th><th scope="col">Kapsam</th><th scope="col">Gerekli değer</th><th scope="col">İşlem</th></tr></thead>
+                <tbody id="academic-rules-body"></tbody>
+                <tbody id="academic-numeric-body"></tbody>
+            </table></div>
+            @if (yonetebilir)
+            {
+                <div class="rules-toolbar"><div class="condition-add"><label class="visually-hidden" for="academic-add-kind">Koşul türü</label><select id="academic-add-kind"><option value="gano">GANO koşulu</option><option value="numeric">Ders, kredi, AKTS veya süre koşulu</option></select><button type="button" id="academic-add" class="rule-add" disabled>Koşul ekle</button></div><div class="rule-actions"><button type="submit" class="rule-save" disabled>Koşulları kaydet</button><button type="button" id="academic-reset" class="rule-reset" disabled>Vazgeç</button></div></div>
+            }
+            <p id="academic-rules-message" class="rules-message" role="status">Kurallar yükleniyor.</p>
+        </form>
+        <noscript><p>Koşulları okumak ve düzenlemek için JavaScript etkin olmalıdır.</p></noscript>
+    </section>
+    <partial name="_KaynakAnaDallar" />
+</section>
+@section Scripts {
+    <script src="~/js/secmeli-kontenjan.js" asp-append-version="true" defer></script>
+    <script src="~/js/kayit-kapisi.js" asp-append-version="true" defer></script>
+    <script src="~/js/akademik-kosullar.js" asp-append-version="true" defer></script>
+    <script src="~/js/kaynak-anadallar.js" asp-append-version="true" defer></script>
+    <script src="~/js/ortak-mufredatlar.js" asp-append-version="true" defer></script>
+}

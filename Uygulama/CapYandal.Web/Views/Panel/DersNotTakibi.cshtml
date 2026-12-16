@@ -1,0 +1,55 @@
+@model CapYandal.Web.Models.PanelModel
+@using CapYandal.Web.Security
+@using CapYandal.Web.Services.Belgeler
+@using CapYandal.Web.Data.Entities
+@{ ViewData["Title"] = "Not Takibi"; }
+<section class="panel-content" aria-labelledby="panel-sayfa-basligi">
+    @if (ViewData["BekleyenFiltresi"] is true)
+    {
+        <p><a asp-action="DersNotTakibi">Tüm öğrencileri göster</a></p>
+    }
+    <label class="approval-student-search">Öğrenci ara<input type="search" class="grade-student-search" maxlength="128" placeholder="Öğrenci no veya ad soyad" autocomplete="off" /></label>
+    <div class="profile-table-scroll"><table class="program-information grade-student-roster">
+        <thead><tr><th>Öğrenci No</th><th>Adı Soyadı</th><th>Program</th></tr></thead>
+        <tbody>@foreach(var student in Model.Ogrenciler) {
+            <tr class="@(!student.AktifMi ? "is-passive" : "")"><td><a asp-action="DersGecmisi" asp-route-programId="@student.ProgramId" asp-route-bekleyen="@(ViewData["BekleyenFiltresi"] is true ? "true" : null)">@student.OgrenciNo</a></td><td><a asp-action="DersGecmisi" asp-route-programId="@student.ProgramId" asp-route-bekleyen="@(ViewData["BekleyenFiltresi"] is true ? "true" : null)">@student.AdSoyad</a></td><td>@student.Tur</td></tr>
+        }
+        <tr class="grade-student-empty" hidden="@(Model.Ogrenciler.Count > 0)"><td colspan="3">@(ViewData["BekleyenFiltresi"] is true ? "Onay bekleyen not bulunamadı." : "Aradığınız öğrenci kaydı bulunamadı")</td></tr></tbody>
+    </table></div>
+    @if (ViewData["BekleyenFiltresi"] is not true && User.IsInRole(UygulamaRolleri.Koordinator))
+    {
+        <section class="panel-workspace missing-transcripts-section" aria-labelledby="eksik-transkript-basligi">
+            <h2 id="eksik-transkript-basligi">Eksik dönem sonu transkriptleri</h2>
+            <p>Bitmiş ve onaylı ders kaydı bulunan dönemler gösterilir. Onay bekleyen transkript teslim edilmiş sayılır.</p>
+            @if (ViewData["EksikTranskriptler"] is not IReadOnlyList<EksikTranskriptSatiri> eksikler)
+            {
+                <p>İşlem dönemi belirlenmeden eksik transkriptler hesaplanamaz.</p>
+            }
+            else
+            {
+                <div class="profile-table-scroll" role="region" aria-label="Eksik dönem sonu transkriptleri" tabindex="0">
+                    <table class="program-information">
+                        <thead><tr><th scope="col">Öğrenci No</th><th scope="col">Adı Soyadı</th><th scope="col">Program</th><th scope="col">Dönem</th><th scope="col">İşlem</th></tr></thead>
+                        <tbody>
+                            @if (eksikler.Count == 0)
+                            {
+                                <tr><td colspan="5">İncelenen dönemlerde eksik transkript bulunmadı.</td></tr>
+                            }
+                            else
+                            {
+                                @foreach (var row in eksikler)
+                                {
+                                    <tr><td>@row.OgrenciNo</td><th scope="row">@row.AdSoyad</th>
+                                        <td>@(row.ProgramTuru == OgrenciProgramTuru.Cap ? "Çift Anadal" : "Yan Dal")</td><td>@row.Donem</td>
+                                        <td><a asp-action="Evrak" asp-route-programId="@row.ProgramId" asp-route-yil="@row.TakvimYili"
+                                               asp-route-yariyil="@((int)row.Yariyil)">Dönem evraklarını aç</a></td></tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    }
+</section>
+@section Scripts { <script src="~/js/ders-not-arama.js" asp-append-version="true" defer></script> }

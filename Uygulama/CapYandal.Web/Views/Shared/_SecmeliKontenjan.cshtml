@@ -1,0 +1,29 @@
+@model SecmeliKontenjanPaneli
+<section class="quota-section" aria-labelledby="quota-heading">
+    <h2 id="quota-heading">Seçmeli Ders Kontenjanları</h2>
+    @if (TempData["KontenjanMesaji"] is string mesaj) { <p role="status">@mesaj</p> }
+    @if (Model.DonemId == Guid.Empty) { <p>İşlem dönemi belirlenmemiş.</p> }
+    else {
+    <div class="quota-scroll" tabindex="0"><table class="program-information quota-table">
+        <thead><tr><th>Ders kodu</th><th>Ders adı</th><th>Kontenjan</th><th>ÇAP</th><th>Yan Dal</th><th>İşlem</th></tr></thead><tbody>
+        @foreach (var ders in Model.Dersler) {
+            var id = "quota-" + ders.Kod;
+            var tamDolu = ders.Ortak.HasValue ? ders.CapKayit + ders.YanDalKayit >= ders.Ortak.Value :
+                ders.Cap.HasValue && ders.YanDal.HasValue && ders.CapKayit >= ders.Cap.Value && ders.YanDalKayit >= ders.YanDal.Value;
+            <tr class="@(tamDolu ? "quota-full" : "")">
+                <td class="course-code-cell">@ders.Kod</td><td>@ders.Ad</td>
+                <td><form id="@id" method="post" asp-controller="SecmeliKontenjan" asp-action="Kaydet">
+                    <input type="hidden" name="DonemId" value="@Model.DonemId" /><input type="hidden" name="Kod" value="@ders.Kod" /><input type="hidden" name="Surum" value="@ders.Surum" />
+                    <label class="visually-hidden" for="@(id)-mode">Kontenjan türü</label>
+                    <select id="@(id)-mode" name="Bicim"><option value="sinirsiz" selected="@(!ders.Ortak.HasValue && !ders.Cap.HasValue)">Sınır yok</option><option value="ayri" selected="@ders.Cap.HasValue">Sınırlı</option><option value="ortak" selected="@ders.Ortak.HasValue">Ortak</option></select>
+                    <label><span class="visually-hidden">Ortak kontenjan</span><input name="Ortak" type="number" min="0" value="@ders.Ortak" /></label>
+                </form></td>
+                <td>@ders.CapKayit <span class="quota-separator">/</span> <label><span class="visually-hidden">ÇAP kontenjanı</span><input form="@id" type="number" min="0" name="Cap" value="@ders.Cap" /></label><span class="quota-none">—</span></td>
+                <td>@ders.YanDalKayit <span class="quota-separator">/</span> <label><span class="visually-hidden">Yan Dal kontenjanı</span><input form="@id" type="number" min="0" name="YanDal" value="@ders.YanDal" /></label><span class="quota-none">—</span></td>
+                <td><button form="@id" class="quota-save" type="submit">Kaydet</button></td>
+            </tr>
+        }
+        @if (Model.Dersler.Count == 0) { <tr><td colspan="6">Seçmeli ders bulunamadı.</td></tr> }
+        </tbody></table></div>
+    }
+</section>

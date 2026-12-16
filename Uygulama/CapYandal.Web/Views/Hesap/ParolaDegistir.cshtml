@@ -1,0 +1,31 @@
+@model CapYandal.Web.Models.SifreDegistirModel
+@{
+    ViewData["Title"] = "Şifre değiştir";
+    var ortakBaslik = User.Identity?.IsAuthenticated == true &&
+        Context.Items[CapYandal.Web.Security.HesapOturumu.ErisimAnahtari] is CapYandal.Web.Security.HesapErisimDurumu { OgrenciKurulumuGerekli: false };
+}
+<section class="account-box" aria-labelledby="@(ortakBaslik ? "panel-sayfa-basligi" : "parola-basligi")">
+    @if (!ortakBaslik)
+    {
+        <h1 id="parola-basligi">Şifre değiştir</h1>
+    }
+    <form asp-action="ParolaDegistir" method="post" class="password-change-form" novalidate>
+        <partial name="_TekFormHatasi" />
+        <div class="form-field">
+            <label asp-for="MevcutParola"></label>
+            <input asp-for="MevcutParola" autocomplete="current-password" />
+        </div>
+        <div class="form-field">
+            <label asp-for="YeniParola"></label>
+            <input type="password" id="YeniParola" name="YeniParola" autocomplete="new-password" minlength="8" maxlength="20" aria-describedby="parola-kurallari" />
+            <partial name="_ParolaKurallari" />
+        </div>
+        <div class="form-field">
+            <label asp-for="YeniParolaTekrar"></label>
+            <input type="password" id="YeniParolaTekrar" name="YeniParolaTekrar" autocomplete="new-password" minlength="8" aria-describedby="parola-kurallari" />
+        </div>
+        <partial name="_ParolaGoster" model='@("MevcutParola YeniParola YeniParolaTekrar")' />
+        <button type="submit" class="primary-button">Şifreyi değiştir</button>
+    </form>
+</section>
+@section Scripts { <script src="~/js/password-visibility.js" asp-append-version="true" defer></script> }

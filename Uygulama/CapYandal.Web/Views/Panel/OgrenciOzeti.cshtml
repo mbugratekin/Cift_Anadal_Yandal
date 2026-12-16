@@ -1,0 +1,25 @@
+@model OgrenciDersOzeti
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Öğrenci ders özeti</title>
+    <link rel="stylesheet" href="~/css/ogrenci-ozeti.css" asp-append-version="true" />
+    <script src="~/js/ogrenci-ozeti.js" asp-append-version="true" defer></script>
+</head>
+<body>
+    <main>
+        <nav aria-label="Özet işlemleri">
+            <a asp-action="DersGecmisi" asp-route-programId="@Model.ProgramId">Not takibine dön</a>
+            <button type="button" id="ozeti-yazdir">Yazdır / PDF kaydet</button>
+        </nav>
+        <header><p>Selçuk Üniversitesi (Bilgisayar Mühendisliği)</p>
+            <h1>Öğrenci ders özeti</h1>
+            <p><strong>@Model.AdSoyad</strong> (@Model.OgrenciNo) | @Model.Program</p>
+        </header>
+        <partial name="_DersIlerlemesi" model="Model.Ilerleme" />
+    </main>
+</body>
+</html>

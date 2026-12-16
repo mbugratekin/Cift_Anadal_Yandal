@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Erişim izni yok";
+    var ortakBaslik = User.Identity?.IsAuthenticated == true &&
+        Context.Items[CapYandal.Web.Security.HesapOturumu.ErisimAnahtari] is CapYandal.Web.Security.HesapErisimDurumu { OgrenciKurulumuGerekli: false };
+}
+<section class="account-box" aria-labelledby="@(ortakBaslik ? "panel-sayfa-basligi" : "yetki-basligi")">
+    @if (!ortakBaslik)
+    {
+        <h1 id="yetki-basligi">Erişim izni yok</h1>
+    }
+    <p>Bu işlemi gerçekleştirme yetkiniz bulunmuyor.</p>
+    <a asp-action="Index">Hesabıma dön</a>
+</section>

@@ -1,0 +1,21 @@
+@model CapYandal.Web.Models.IlkSifreModel
+@{ ViewData["Title"] = "Şifremi oluştur"; ViewData["HideAccountNav"] = true; }
+<section class="account-box" aria-labelledby="ilk-parola-basligi">
+    <h1 id="ilk-parola-basligi">Şifremi oluştur</h1>
+    <partial name="_ParolaKurallari" />
+    <p>Şifrenizi oluşturduğunuzda öğrenci e-posta adresiniz doğrulanır.</p>
+    <form asp-action="ParolaOlustur" method="post">
+        <partial name="_TekFormHatasi" />
+        <input asp-for="UserId" type="hidden" /><input asp-for="DavetId" type="hidden" /><input asp-for="Token" type="hidden" />
+        <div class="form-field"><label asp-for="YeniParola"></label><input type="password" id="YeniParola" name="YeniParola" autocomplete="new-password" minlength="8" aria-describedby="parola-kurallari" /></div>
+        <div class="form-field"><label asp-for="YeniParolaTekrar"></label><input type="password" id="YeniParolaTekrar" name="YeniParolaTekrar" autocomplete="new-password" minlength="8" aria-describedby="parola-kurallari" /></div>
+        <label class="password-visibility" hidden data-password-visibility>
+            <input type="checkbox" aria-controls="YeniParola YeniParolaTekrar" />
+            <span>Şifreyi göster</span>
+        </label>
+        <button type="submit" class="primary-button">Şifremi oluştur</button>
+    </form>
+</section>
+@section Scripts {
+    <script src="~/js/password-visibility.js" asp-append-version="true" defer></script>
+}

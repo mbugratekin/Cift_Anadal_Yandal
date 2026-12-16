@@ -1,0 +1,78 @@
+@using CapYandal.Web.Services.Eposta
+@model CapYandal.Web.Controllers.DemoGelenKutusuController.KutuModeli
+@{ ViewData["Title"] = "Demo Gelen Kutusu"; ViewData["HideAccountNav"] = true; ViewData["DemoBagimsiz"] = true; }
+<section class="panel-content demo-mailbox" aria-label="Demo Gelen Kutusu">
+    <h1>Demo Gelen Kutusu</h1>
+    @if (Model.PersonelSekmesi)
+    {
+        <nav aria-label="İleti türü">
+            <a asp-action="Index" aria-current="@(!Model.Personel ? "page" : null)">Öğrenci iletileri</a>
+            <a asp-action="Index" asp-route-personel="true" aria-current="@(Model.Personel ? "page" : null)">Personel davetleri</a>
+        </nav>
+    }
+    @if (Model.Sunum && !Model.Personel)
+    {
+        <form asp-action="Index" method="get" class="student-filters" role="search">
+            <div><label for="demo-ogrenci-no">Öğrenci numarası</label>
+            <input id="demo-ogrenci-no" name="ogrenciNo" value="@Model.OgrenciNo" maxlength="9" inputmode="numeric" /></div>
+            <button type="submit" class="primary-button">Filtrele</button>
+            <a asp-action="Index">Tüm iletiler</a>
+        </form>
+    }
+    else if (!Model.Sunum)
+    {
+        <p><strong>@Model.AdSoyad</strong> · @Model.OgrenciNo</p>
+    }
+    @if (Model.Iletiler.Count == 0)
+    {
+        <p>Gösterilecek ileti yok.</p>
+    }
+    else
+    {
+        <div class="demo-mailbox-scroll">
+            <table>
+                <caption class="visually-hidden">Demo iletileri</caption>
+                <thead><tr>@if (Model.Sunum) { @if (!Model.Personel) { <th scope="col">Öğrenci</th> }<th scope="col">E-posta</th> }<th scope="col">Konu</th><th scope="col" class="demo-mailbox-date">Tarih</th><th scope="col" class="demo-mailbox-time">Saat</th><th scope="col" class="demo-mailbox-action">İşlem</th></tr></thead>
+                <tbody>
+                    @foreach (var ileti in Model.Iletiler)
+                    {
+                        var tarih = ileti.Tarih.ToOffset(TimeSpan.FromHours(3));
+                        var (konu, eylem) = ileti.Tur switch
+                        {
+                            DemoEpostaTuru.IlkSifre => ("İlk şifre daveti", "Şifremi oluştur"),
+                            DemoEpostaTuru.SifreSifirlama => ("Şifre sıfırlama", "Yeni şifre belirle"),
+                            DemoEpostaTuru.KisiselAdresDogrulama => ("Kişisel e-posta doğrulama", "Adresi doğrula"),
+                            DemoEpostaTuru.PersonelDaveti => ("Personel daveti", "Personel şifresi belirle"),
+                            _ => ("Şifreniz değiştirildi", "")
+                        };
+                        <tr>
+                            @if (Model.Sunum) { @if (!Model.Personel) { <td>@ileti.Ogrenci · @ileti.Numara</td> }<td>@ileti.Eposta</td> }
+                            <td>@konu</td>
+                            <td><time datetime="@tarih.ToString("yyyy-MM-dd")">@tarih.ToString("dd.MM.yyyy")</time></td>
+                            <td><time datetime="@tarih.ToString("HH:mm")">@tarih.ToString("HH:mm")</time></td>
+                            <td>
+                                @if (ileti.Acilabilir)
+                                {
+                                    <form asp-action="Ac" method="post">
+                                        <input type="hidden" name="id" value="@ileti.Id" />
+                                        @if (Model.Personel) { <input type="hidden" name="personel" value="true" /> }
+                                        else if (Model.Sunum) { <input type="hidden" name="numara" value="@ileti.Numara" /> }
+                                        <button type="submit" class="demo-mailbox-button">@eylem</button>
+                                    </form>
+                                }
+                                else if (eylem.Length > 0)
+                                {
+                                    <span class="demo-mailbox-invalid">Geçersiz</span>
+                                }
+                                else
+                                {
+                                    <span aria-label="İşlem yok">—</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

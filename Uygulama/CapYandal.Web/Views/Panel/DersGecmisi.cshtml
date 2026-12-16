@@ -1,0 +1,69 @@
+@model IReadOnlyList<CapYandal.Web.Models.DersGecmisiDonemi>
+@using CapYandal.Web.Data.Entities
+@using CapYandal.Web.Models
+@using CapYandal.Web.Security
+@using System.Globalization
+@{
+    ViewData["Title"]="Not Takibi";
+    var coordinator = User.IsInRole(UygulamaRolleri.Koordinator);
+    var student = User.IsInRole(UygulamaRolleri.Ogrenci);
+    var editablePeriod = student ? Model.LastOrDefault(p => p.Denemeler.Any(g => g.Duzenlenebilir)) : null;
+    var active = editablePeriod ?? Model.LastOrDefault(p => p.Onayli && !p.GecmisAktarimiMi &&
+        p.Denemeler.Any(g => g.SurumNo == 0 || g.OnayDurumu is KayitOnayDurumu.OnayBekliyor or KayitOnayDurumu.Reddedildi));
+    var activePeriodId = active?.DonemId;
+    var evrakAdresleri = ViewData["EvrakDonemAdresleri"] as IReadOnlyDictionary<Guid, string?>;
+    var evrakaGidebilir = coordinator || User.IsInRole(UygulamaRolleri.Ogrenci);
+}
+<section class="panel-content" aria-labelledby="panel-sayfa-basligi">
+    @if (ViewData["SecilenOgrenci"] is string ogrenci) { <p><strong>@ogrenci</strong></p> }
+    @if(User.IsInRole(UygulamaRolleri.Koordinator) || User.IsInRole(UygulamaRolleri.BolumBaskani)) { <p><a class="student-back" asp-action="DersNotTakibi" asp-route-bekleyen="@(ViewData["BekleyenFiltresi"] is true ? "true" : null)">Öğrenci listesine geri dön</a></p> }
+    @if(User.IsInRole(UygulamaRolleri.Ogrenci) && !Model.Any(p => p.Denemeler.Any(g => g.Duzenlenebilir))) {
+        <p role="status">Not girişi, önceki dönemlerin onaylanmış ders listelerinde açılır. İçinde bulunduğunuz dönemin notları henüz girilemez; onaylanmış notlar değiştirilemez.</p>
+    }
+    @if (ViewData["DersIlerlemesi"] is DersIlerlemeModeli progress)
+    {
+        <table class="program-information course-history-totals">
+            <caption class="visually-hidden">Tamamlanan ve kalan ders toplamları</caption>
+            <thead><tr><th scope="col">Durum</th><th scope="col">Ders sayısı</th><th scope="col">Kredi</th><th scope="col">AKTS</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Tamamlanan</th><td>@progress.TamamlananSayisi</td><td>@(progress.TamamlananKredi?.ToString("0.##", CultureInfo.GetCultureInfo("tr-TR")) ?? "Belirsiz")</td><td>@(progress.TamamlananAkts?.ToString("0.##", CultureInfo.GetCultureInfo("tr-TR")) ?? "Belirsiz")</td></tr>
+                <tr><th scope="row">Henüz tamamlanmayan</th><td>@progress.KalanSayisi</td><td>@(progress.KalanKredi?.ToString("0.##", CultureInfo.GetCultureInfo("tr-TR")) ?? "Belirsiz")</td><td>@(progress.KalanAkts?.ToString("0.##", CultureInfo.GetCultureInfo("tr-TR")) ?? "Belirsiz")</td></tr>
+            </tbody>
+        </table>
+    }
+    @if(active is { } current) {
+        <section class="course-grade-current">
+            <div class="course-period-bar">
+                <h2>@current.Baslik</h2>
+                @if (evrakaGidebilir && evrakAdresleri is not null &&
+                    evrakAdresleri.TryGetValue(current.DonemId, out var currentEvrak) && currentEvrak is not null)
+                {
+                    <a href="@currentEvrak">Dönem evrakları</a>
+                }
+            </div>
+            <partial name="_DersDenemeleri" model="new DersDenemePaneli(current.ProgramId,current.DonemId,coordinator,current.Denemeler,current.Kalemler)" />
+        </section>
+    }
+    <div class="course-grade-history">
+    @foreach(var period in Model.Where(p => p.DonemId != activePeriodId).Reverse()) {
+        <section>
+        <div class="course-period-bar">
+            <h2>@period.Baslik</h2>
+            @if (evrakaGidebilir && period.Onayli && !period.GecmisAktarimiMi &&
+                evrakAdresleri is not null && evrakAdresleri.TryGetValue(period.DonemId, out var periodEvrak) && periodEvrak is not null)
+            {
+                <a href="@periodEvrak">Dönem evrakları</a>
+            }
+        </div>
+        <partial name="_DersDenemeleri" model="new DersDenemePaneli(period.ProgramId,period.DonemId,coordinator,period.Denemeler,period.Kalemler)" />
+        </section>
+    }
+    @if(Model.Count==0) { <p>@(ViewData["BekleyenFiltresi"] is true ? "Onay bekleyen not bulunamadı." : "Henüz ders kaydı yok.")</p> }
+    </div>
+    @if (ViewData["DersIlerlemesi"] is DersIlerlemeModeli { Protokol: { } protokol })
+    {
+        <partial name="_ProtokolIlerlemesi" model="protokol" />
+    }
+    @if(User.IsInRole(CapYandal.Web.Security.UygulamaRolleri.Koordinator) && ViewData["GecmisProgramId"] is Guid historyProgram) { <partial name="_GecmisDersAktarimi" model="historyProgram" /> }
+</section>
+@section Scripts {<script src="~/js/ders-denemesi.js" asp-append-version="true" defer></script><script src="~/js/gecmis-ders-csv.js" asp-append-version="true" defer></script><script src="~/js/gecmis-ders-aktarimi.js" asp-append-version="true" defer></script><script src="~/js/protokol-atama.js" asp-append-version="true" defer></script>}

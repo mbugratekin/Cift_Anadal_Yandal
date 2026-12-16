@@ -1,0 +1,175 @@
+{
+  "surum": "makine-bilgisayar-20260604",
+  "ad": "Makine → Bilgisayar ÇAP Protokolü",
+  "tarih": "Haziran 2026",
+  "zorunlu": [
+    {
+      "kod": "3301156",
+      "ad": "Bilgisayar Mühendisliğine Giriş",
+      "akts": 4
+    },
+    {
+      "kod": "3301256",
+      "ad": "Programlama Dili-1",
+      "akts": 4
+    },
+    {
+      "kod": "3301258",
+      "ad": "Ayrık Matematik",
+      "akts": 6
+    },
+    {
+      "kod": "3301351",
+      "ad": "Nesneye Yönelik Programlama Dili",
+      "akts": 4
+    },
+    {
+      "kod": "3301352",
+      "ad": "İşletim Sistemleri",
+      "akts": 4
+    },
+    {
+      "kod": "3301353",
+      "ad": "Mantık Devreleri-1",
+      "akts": 4
+    },
+    {
+      "kod": "3301354",
+      "ad": "Veri Yapıları ve Uygulamaları",
+      "akts": 4
+    },
+    {
+      "kod": "3301355",
+      "ad": "Elektronik Devre Elemanları ve Ölçme",
+      "akts": 4
+    },
+    {
+      "kod": "3301357",
+      "ad": "İstatistik ve Olasılık",
+      "akts": 5
+    },
+    {
+      "kod": "3301452",
+      "ad": "Programlama Dili-2",
+      "akts": 4
+    },
+    {
+      "kod": "3301453",
+      "ad": "Mantık Devreleri-2",
+      "akts": 4
+    },
+    {
+      "kod": "3301454",
+      "ad": "Veri Tabanı Yönetim Sistemleri",
+      "akts": 5
+    },
+    {
+      "kod": "3301455",
+      "ad": "Yazılım Mühendisliği",
+      "akts": 4
+    },
+    {
+      "kod": "3301456",
+      "ad": "Mobil Programlama",
+      "akts": 4
+    },
+    {
+      "kod": "3301551",
+      "ad": "Mikroişlemciler ve Mikrodenetleyiciler",
+      "akts": 5
+    },
+    {
+      "kod": "3301552",
+      "ad": "Programlama Dili-3",
+      "akts": 5
+    },
+    {
+      "kod": "3301553",
+      "ad": "Veri Haberleşmesi ve Ağlar",
+      "akts": 5
+    },
+    {
+      "kod": "3301651",
+      "ad": "Yapay Zekâ",
+      "akts": 4
+    },
+    {
+      "kod": "3301652",
+      "ad": "Otomata Teorisi ve Biçimsel Diller",
+      "akts": 4
+    },
+    {
+      "kod": "3301653",
+      "ad": "Görüntü İşleme",
+      "akts": 4
+    },
+    {
+      "kod": "3301654",
+      "ad": "Mühendislik Tasarımı",
+      "akts": 6
+    },
+    {
+      "kod": "3301751",
+      "ad": "Bilgisayar Mühendisliği Uygulamaları",
+      "akts": 4
+    },
+    {
+      "kod": "3301752",
+      "ad": "Bilgisayar Mimarisi ve Organizasyonu",
+      "akts": 4
+    },
+    {
+      "kod": "3301753",
+      "ad": "Veri Bilimi",
+      "akts": 4
+    },
+    {
+      "kod": "3301851",
+      "ad": "İşletmede Mesleki Eğitim",
+      "akts": 20
+    },
+    {
+      "kod": "3301852",
+      "ad": "Staj 1",
+      "akts": 5
+    },
+    {
+      "kod": "3301853",
+      "ad": "Staj 2",
+      "akts": 5
+    }
+  ],
+  "yuvalar": [
+    {
+      "yariyil": 5,
+      "adet": 3,
+      "akts": 4
+    },
+    {
+      "yariyil": 6,
+      "adet": 3,
+      "akts": 4
+    },
+    {
+      "yariyil": 7,
+      "adet": 3,
+      "akts": 4
+    }
+  ],
+  "dipnotlar": [
+    {
+      "no": 1,
+      "kaynakKod": "3303658",
+      "hedefKod": "3301665",
+      "yariyil": 6,
+      "acilisDogrulamasiGerekli": true
+    },
+    {
+      "no": 2,
+      "kaynakKod": "3303781",
+      "hedefKod": "3301776",
+      "yariyil": 7,
+      "acilisDogrulamasiGerekli": true
+    }
+  ]
+}

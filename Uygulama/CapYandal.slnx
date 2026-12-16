@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CapYandal.Deneme/CapYandal.Deneme.csproj" />
+  <Project Path="CapYandal.Tests/CapYandal.Tests.csproj" />
+  <Project Path="CapYandal.Web/CapYandal.Web.csproj" />
+  <Project Path="CapYandal.TaramaIscisi/CapYandal.TaramaIscisi.csproj" />
+</Solution>

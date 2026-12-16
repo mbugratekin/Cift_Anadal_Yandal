@@ -1,0 +1,37 @@
+@model SecmeliKontenjanPaneli
+@{ ViewData["Title"] = "Seçmeli ders kontenjanları"; }
+<section class="panel-content" aria-labelledby="panel-sayfa-basligi">
+    <p><a asp-controller="Panel" asp-action="OnayTakip">Onay Takip bölümüne dön</a></p>
+    @if (TempData["KontenjanMesaji"] is string mesaj) { <p role="status">@mesaj</p> }
+    @if (Model.DonemId == Guid.Empty) { <p>İşlem dönemi belirlenmemiş.</p> }
+    else {
+        <p>@Model.Donem | Onaya gönderilen listeler yer ayırır.</p>
+        <div class="profile-table-scroll"><table class="program-information">
+            <thead><tr><th>Ders</th><th>Yer ayıran öğrenci</th><th>Kontenjan</th><th>İşlem</th></tr></thead>
+            <tbody>
+            @foreach (var ders in Model.Dersler) {
+                <tr><th scope="row">@ders.Kod | @ders.Ad</th><td>ÇAP @ders.CapKayit | Yan Dal @ders.YanDalKayit</td>
+                <td>@(ders.Ortak.HasValue ? $"Ortak {ders.Ortak}" : ders.Cap.HasValue ? $"ÇAP {ders.Cap} | Yan Dal {ders.YanDal}" : "Sınır yok")</td>
+                <td><details><summary aria-label="@ders.Ad kontenjanını düzenle">Düzenle</summary>
+                    <form method="post" asp-action="Kaydet" class="period-management-form">
+                        <input type="hidden" name="DonemId" value="@Model.DonemId" />
+                        <input type="hidden" name="Kod" value="@ders.Kod" />
+                        <input type="hidden" name="Surum" value="@ders.Surum" />
+                        <label>Kontenjan biçimi<select name="Bicim">
+                            <option value="ortak" selected="@(ders.Ortak.HasValue || ders.Surum == null)">Ortak</option>
+                            <option value="ayri" selected="@ders.Cap.HasValue">ÇAP ve Yan Dal ayrı</option>
+                            <option value="sinirsiz" selected="@(ders.Surum != null && ders.Ortak == null && ders.Cap == null)">Sınır yok</option>
+                        </select></label>
+                        <label>Ortak kontenjan<input type="number" min="0" name="Ortak" value="@ders.Ortak" /></label>
+                        <label>ÇAP kontenjanı<input type="number" min="0" name="Cap" value="@ders.Cap" /></label>
+                        <label>Yan Dal kontenjanı<input type="number" min="0" name="YanDal" value="@ders.YanDal" /></label>
+                        <button class="primary-button" type="submit">Kaydet</button>
+                    </form>
+                </details></td></tr>
+            }
+            @if (Model.Dersler.Count == 0) { <tr><td colspan="4">Seçmeli ders bulunamadı.</td></tr> }
+            </tbody>
+        </table></div>
+    }
+</section>
+@section Scripts { <script src="~/js/secmeli-kontenjan.js" asp-append-version="true" defer></script> }

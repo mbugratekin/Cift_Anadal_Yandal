@@ -1,0 +1,73 @@
+@model CapYandal.Web.Models.PanelModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "İşlem Geçmişi";
+    var history = Model.DenetimGecmisi!;
+    var baslangic = history.Baslangic?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    var bitis = history.Bitis?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    var filtreli = !string.IsNullOrEmpty(history.Ogrenci) || baslangic is not null || bitis is not null;
+}
+<section class="panel-content audit-workspace" aria-labelledby="panel-sayfa-basligi">
+    <form asp-action="Index" method="get" class="audit-filters" aria-label="İşlem geçmişi filtreleri">
+        <label>Öğrenci adı veya numarası<input type="search" name="ogrenci" value="@history.Ogrenci" maxlength="128" /></label>
+        <label>Başlangıç tarihi<input type="date" name="baslangic" value="@baslangic" /></label>
+        <label>Bitiş tarihi<input type="date" name="bitis" value="@bitis" /></label>
+        <button type="submit" class="primary-button">Filtrele</button>
+        @if (filtreli) { <a asp-action="Index">Filtreleri temizle</a> }
+    </form>
+    @if (filtreli) { <p role="status">@history.ToplamKayit kayıt bulundu.</p> }
+    <div class="profile-table-scroll" role="region" aria-label="İşlem geçmişi tablosu" tabindex="0"><table class="program-information audit-table">
+        <thead><tr><th scope="col">Zaman</th><th scope="col">İşlemi yapan</th><th scope="col">İşlem ve değişiklik</th></tr></thead>
+        <tbody>
+        @foreach (var row in history.Kayitlar)
+        {
+            var yerelZaman = TimeZoneInfo.ConvertTime(row.Zaman, TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul"));
+            <tr>
+                <td><time class="audit-time" datetime="@row.Zaman.ToString("O")"><span>@yerelZaman.ToString("dd.MM.yyyy")</span><span>@yerelZaman.ToString("HH:mm")</span></time></td>
+                <td class="audit-actor"><strong>@row.Yapan</strong><span>@row.Rol</span></td>
+                <td class="audit-record">
+                    <strong>@row.Hedef</strong><span>@row.Islem</span>
+                    @if (row.Degisiklikler.Count > 0)
+                    {
+                        <dl class="audit-changes">
+                        @foreach (var change in row.Degisiklikler)
+                        { <div>
+                            <dt>@change.Alan</dt>
+                            <dd>
+                                @if (change.Alan == "Dayanak" && change.Sonraki == "Sentetik sunum öğrencisi için örnek protokol")
+                                {
+                                    <details>
+                                        <summary>Kayıt ayrıntısı</summary>
+                                        <span>@change.Onceki</span><span aria-hidden="true">→</span><strong>@change.Sonraki</strong>
+                                    </details>
+                                }
+                                else
+                                {
+                                    <span>@change.Onceki</span><span aria-hidden="true">→</span><strong>@change.Sonraki</strong>
+                                }
+                            </dd>
+                        </div> }
+                        </dl>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(row.Gerekce)) { <p class="audit-reason"><strong>Gerekçe:</strong> @row.Gerekce</p> }
+                </td>
+            </tr>
+        }
+        @if (history.Kayitlar.Count == 0) { <tr><td colspan="3">@(filtreli ? "Bu filtrelerle eşleşen işlem kaydı yok." : "İşlem kaydı yok.")</td></tr> }
+        </tbody>
+    </table></div>
+    <nav class="audit-pagination" aria-label="İşlem geçmişi sayfaları">
+        @if (history.Sayfa > 0) { <a asp-action="Index" asp-route-sayfa="@(history.Sayfa - 1)" asp-route-ogrenci="@history.Ogrenci" asp-route-baslangic="@baslangic" asp-route-bitis="@bitis" aria-label="Önceki sayfa" title="Önceki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a> }
+        else { <span class="audit-page-disabled" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></span> }
+        <form method="get" asp-action="Index" class="audit-page-jump">
+            <input type="hidden" name="ogrenci" value="@history.Ogrenci" />
+            <input type="hidden" name="baslangic" value="@baslangic" />
+            <input type="hidden" name="bitis" value="@bitis" />
+            <label for="audit-page" class="visually-hidden">Sayfa numarası; yazıp Enter'a basın</label>
+            <input id="audit-page" name="sayfaNo" type="number" min="1" max="@history.ToplamSayfa" value="@(history.Sayfa + 1)" required title="Sayfa numarasını yazıp Enter'a basın" />
+            <span class="audit-page-total">/ @history.ToplamSayfa</span>
+        </form>
+        @if (history.SonrakiVar) { <a asp-action="Index" asp-route-sayfa="@(history.Sayfa + 1)" asp-route-ogrenci="@history.Ogrenci" asp-route-baslangic="@baslangic" asp-route-bitis="@bitis" aria-label="Sonraki sayfa" title="Sonraki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a> }
+        else { <span class="audit-page-disabled" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></span> }
+    </nav>
+</section>

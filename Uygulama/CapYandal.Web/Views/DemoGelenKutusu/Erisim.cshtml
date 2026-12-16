@@ -1,0 +1,12 @@
+@model bool?
+@{ ViewData["Title"] = "Demo Gelen Kutusu"; ViewData["HideAccountNav"] = true; ViewData["DemoBagimsiz"] = true; }
+<section class="account-box" aria-labelledby="demo-erisim-baslik">
+    <h1 id="demo-erisim-baslik">Demo Gelen Kutusu</h1>
+    <p>@(Model == true ? "Bu demo bağlantısı geçersiz veya süresi dolmuş." : "Size verilen demo bağlantısını açın.")</p>
+    <form asp-action="Erisim" method="post" id="demo-kutu-erisim" hidden>
+        <input type="hidden" name="kod" />
+    </form>
+</section>
+@section Scripts {
+    <script src="~/js/demo-kutu-erisim.js" asp-append-version="true" defer></script>
+}

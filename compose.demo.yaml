@@ -1,0 +1,7 @@
+services:
+  web:
+    environment:
+      EpostaGonderimi__Etkin: "false"
+      EpostaGonderimi__UygulamaAdresi: "${CAP_DEMO_UYGULAMA_ADRESI:-https://localhost:8080}"
+      EpostaGonderimi__DemoSunumKullaniciAdi: "${CAP_DEMO_KOORDINATOR:-koordinator}"
+      EpostaGonderimi__DemoPersonelDaveti: "true"

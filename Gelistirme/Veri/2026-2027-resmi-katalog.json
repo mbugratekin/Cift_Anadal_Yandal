@@ -1,0 +1,1166 @@
+{
+  "AkademikYil": "2026-2027",
+  "BelgeTarihi": "2026-08-03",
+  "SenatoKarari": "24.07.2026 / 07 / 2026-37",
+  "KaynakSayfa": "https://selcuk.edu.tr/birim/sayfa/6465/lisans-mufredati-8806",
+  "ProtokolSayfa": "https://selcuk.edu.tr/birim/sayfa/6465/cift-anadal-2525",
+  "KaynakDosyaSha256": {
+    "eem-protokol-2026.pdf": "d0c6fbd0f2aa53851adf85ed3c3bac9e39680926995b86290ca03a898c27d292",
+    "lisans-no.pdf": "a1f53e8dc3c81d349a9457ddb07e38c1bee5f1aedd9f217fed67251fce424fba",
+    "makine-protokol-2026.pdf": "1853f3e07c81b36695307cfff2a16c992de229b55bcfc2165701077aa1ee24d3"
+  },
+  "Sinir": "Normal öğretim katalog verisi; otomatik muafiyet veya akademik kabul değildir. Yan dal kapsamı doğrulanmadığından atanmaz. Kod verilmemiş seçmeli kontenjanlara sahte ders kodu eklenmez.",
+  "Dersler": [
+    {
+      "Kod": "3301151",
+      "Ad": "MATEMATİK-1",
+      "Kredi": "4",
+      "Akts": "6",
+      "MufredatYariyili": 1,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301251",
+      "Ad": "MATEMATİK-2",
+      "Kredi": "4",
+      "Akts": "6",
+      "MufredatYariyili": 2,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301152",
+      "Ad": "FİZİK-1",
+      "Kredi": "3.5",
+      "Akts": "6",
+      "MufredatYariyili": 1,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301252",
+      "Ad": "FİZİK-2",
+      "Kredi": "3.5",
+      "Akts": "6",
+      "MufredatYariyili": 2,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301153",
+      "Ad": "TÜRK DİLİ-1",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 1,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301253",
+      "Ad": "TÜRK DİLİ-2",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 2,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301154",
+      "Ad": "ATATÜRK İLK. ve İNKILAP TARİHİ-1",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 1,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301254",
+      "Ad": "ATATÜRK İLK. ve İNKILAP TARİHİ-2",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 2,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301155",
+      "Ad": "YABANCI DİL-1",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 1,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301255",
+      "Ad": "YABANCI DİL-2",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 2,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301156",
+      "Ad": "BİLGİSAYAR MÜHENDİSLİĞİNE GİRİŞ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 1,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301256",
+      "Ad": "PROGRAMLAMA DİLİ-1",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 2,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301157",
+      "Ad": "İŞ SAĞLIĞI VE GÜVENLİĞİ-1",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 1,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301257",
+      "Ad": "İŞ SAĞLIĞI VE GÜVENLİĞİ-2",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 2,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301158",
+      "Ad": "LİNEER CEBİR",
+      "Kredi": "3",
+      "Akts": "6",
+      "MufredatYariyili": 1,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301258",
+      "Ad": "AYRIK MATEMATİK",
+      "Kredi": "3",
+      "Akts": "6",
+      "MufredatYariyili": 2,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301351",
+      "Ad": "NESNEYE YÖNELİK PROGRAMLAMA DİLİ",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 3,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301451",
+      "Ad": "MÜHENDİSLİK MATEMATİĞİ",
+      "Kredi": "3",
+      "Akts": "7",
+      "MufredatYariyili": 4,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301352",
+      "Ad": "İŞLETİM SİSTEMLERİ",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 3,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301452",
+      "Ad": "PROGRAMLAMA DİLİ-2",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 4,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301353",
+      "Ad": "MANTIK DEVRELERİ-1",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 3,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301453",
+      "Ad": "MANTIK DEVRELERİ-2",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 4,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301354",
+      "Ad": "VERİ YAPILARI VE UYGULAMALARI",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 3,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301454",
+      "Ad": "VERİ TABANI YÖNETİM SİSTEMLERİ",
+      "Kredi": "3.5",
+      "Akts": "5",
+      "MufredatYariyili": 4,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301355",
+      "Ad": "ELEKTRONİK DEVRE ELEMANLARI VE ÖLÇME",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 3,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301455",
+      "Ad": "YAZILIM MÜHENDİSLİĞİ",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 4,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301356",
+      "Ad": "SAYISAL YÖNTEMLER",
+      "Kredi": "3",
+      "Akts": "5",
+      "MufredatYariyili": 3,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301456",
+      "Ad": "MOBİL PROGRAMLAMA",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 4,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301357",
+      "Ad": "İSTATİSTİK VE OLASILIK",
+      "Kredi": "3",
+      "Akts": "5",
+      "MufredatYariyili": 3,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301551",
+      "Ad": "MİKROİŞLEMCİLER VE MİKRODENETLEYİCİLER",
+      "Kredi": "3.5",
+      "Akts": "5",
+      "MufredatYariyili": 5,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301651",
+      "Ad": "YAPAY ZEKA",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301552",
+      "Ad": "PROGRAMLAMA DİLİ-3",
+      "Kredi": "3.5",
+      "Akts": "5",
+      "MufredatYariyili": 5,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301652",
+      "Ad": "OTOMATA TEORİSİ VE BİÇİMSEL DİLLER",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301553",
+      "Ad": "VERİ HABERLEŞMESİ VE AĞLAR",
+      "Kredi": "3.5",
+      "Akts": "5",
+      "MufredatYariyili": 5,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301653",
+      "Ad": "GÖRÜNTÜ İŞLEME",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301554",
+      "Ad": "TEKNİK İNGİLİZCE",
+      "Kredi": "3",
+      "Akts": "3",
+      "MufredatYariyili": 5,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301654",
+      "Ad": "MÜHENDİSLİK TASARIMI",
+      "Kredi": "1",
+      "Akts": "6",
+      "MufredatYariyili": 6,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301669",
+      "Ad": "MESLEKİ İNGİLİZCE",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301751",
+      "Ad": "BİLGİSAYAR MÜHENDİSLİĞİ UYGULAMALARI",
+      "Kredi": "1",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301851",
+      "Ad": "İŞLETMEDE MESLEKİ EĞİTİM",
+      "Kredi": "12.5",
+      "Akts": "20",
+      "MufredatYariyili": 8,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301752",
+      "Ad": "BİLGİSAYAR MİMARİSİ ve ORGANİZASYONU",
+      "Kredi": "3.5",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301852",
+      "Ad": "STAJ 1*",
+      "Kredi": "1",
+      "Akts": "5",
+      "MufredatYariyili": 8,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301753",
+      "Ad": "VERİ BİLİMİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301853",
+      "Ad": "STAJ 2*",
+      "Kredi": "1",
+      "Akts": "5",
+      "MufredatYariyili": 8,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301754",
+      "Ad": "GİRİŞİMCİLİK UYGULAMALARI",
+      "Kredi": "2.5",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 3,
+      "KaynakSayfa": 1
+    },
+    {
+      "Kod": "3301461",
+      "Ad": "TEKNOLOJİ TARİHİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301462",
+      "Ad": "İŞ HUKUKU VE ETİK",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301463",
+      "Ad": "İLETİŞİM BECERİLERİ VE AKADEMİK RAPORLAMA",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301464",
+      "Ad": "SOSYAL SORUMLULUK VE DEĞERLER EĞİTİMİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301465",
+      "Ad": "ETKİLİ İLETİŞİM VE BEDEN DİLİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301466",
+      "Ad": "MEDYA OKUR YAZARLIĞI",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301467",
+      "Ad": "YÖNETİM VE ORGANİZASYON",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301468",
+      "Ad": "ÇEVRE VE EKOLOJİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301469",
+      "Ad": "YAŞAM BOYU ÖĞRENME",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301470",
+      "Ad": "İLETİŞİM VE STRES YÖNETİMİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301471",
+      "Ad": "GÖNÜLLÜLÜK ÇALIŞMALARI",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301472",
+      "Ad": "DİJİTAL DÖNÜŞÜM",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301473",
+      "Ad": "SOSYAL İNGİLİZCE",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 4,
+      "Tur": 2,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301561",
+      "Ad": "SİNYAL İŞLEME",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301661",
+      "Ad": "SİSTEM PROGRAMLAMA",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301562",
+      "Ad": "TASARIM DESENLERİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301662",
+      "Ad": "BİLGİSAYAR ve AĞ GÜVENLİĞİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301563",
+      "Ad": "İNSAN BİLGİSAYAR ETKİLEŞİMİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301663",
+      "Ad": "GÖMÜLÜ SİSTEMLER",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301564",
+      "Ad": "BİYOMEDİKAL SİSTEMLER",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301664",
+      "Ad": "İŞ ZEKASI",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301565",
+      "Ad": "SİMÜLASYON VE MODELLEME",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301665",
+      "Ad": "ROBOTİK",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301566",
+      "Ad": "BİLGİSAYAR DONANIMI",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301666",
+      "Ad": "İŞLETİM SİSTEMLERİ YÖNETİMİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301567",
+      "Ad": "WEB TASARIMI",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301667",
+      "Ad": "WEB SERVİSLERİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301568",
+      "Ad": "VERİ MADENCİLİĞİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301668",
+      "Ad": "MİKROBİLGİSAYARLI SİSTEM TASARIMI",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301569",
+      "Ad": "ADLİ BİLİŞİM",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301670",
+      "Ad": "KRİPTOLOJİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301570",
+      "Ad": "VERİ TABANI PROGRAMLAMA",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301671",
+      "Ad": "BİLGİSAYAR BİLİMLERİNDE İNOVASYON VE ARAŞTIRMA TEKNİKLERİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301571",
+      "Ad": "MAKİNE ÖĞRENMESİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301672",
+      "Ad": "DİSİPLİNLERARASI ÇALIŞMA",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301572",
+      "Ad": "ALGORİTMA ANALİZİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301673",
+      "Ad": "GERÇEKÇİ MODELLEME VE SİMÜLASYON TASARIMI",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301573",
+      "Ad": "DOĞAL DİL İŞLEME TEMELLERİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301674",
+      "Ad": "WEB PROGRAMLAMA",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301574",
+      "Ad": "NESNELERİN İNTERNETİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301675",
+      "Ad": "SÜRDÜRÜLEBİLİR BİLİŞİM TEKNOLOJİLERİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301575",
+      "Ad": "İLERİ DİJİTAL SİSTEMLER",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301676",
+      "Ad": "STEGANOGRAFİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 6,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301576",
+      "Ad": "BİLGİSAYAR MÜHENDİSLİĞİNDE ÖZEL KONULAR",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301577",
+      "Ad": "SİBER SİSTEMLER VE BİLGİ GÜVENLİĞİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301578",
+      "Ad": "SÜRDÜRÜLEBİLİR YAZILIM MÜHENDİSLİĞİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 5,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301761",
+      "Ad": "PROGRAMLANABİLİR MANTIK KONTROLLÖR",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301762",
+      "Ad": "PARALEL İŞLEMCİLİ SİSTEMLER",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301763",
+      "Ad": "KONTROL SİSTEMLERİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301764",
+      "Ad": "BİLGİSAYAR DESTEKLİ TASARIM",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301765",
+      "Ad": "YÖNEYLEM ARAŞTIRMASI",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301766",
+      "Ad": "KABLOSUZ AĞLAR",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301767",
+      "Ad": "BULUT BİLİŞİM",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301768",
+      "Ad": "PAKET PROGRAMLAR",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301769",
+      "Ad": "BİLGİSAYAR GRAFİKLERİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301770",
+      "Ad": "VERİ İLETİŞİM TEKNİKLERİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 2
+    },
+    {
+      "Kod": "3301771",
+      "Ad": "OYUN PROGRAMLAMA",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301772",
+      "Ad": "E-TİCARET VE UYGULAMALARI",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301773",
+      "Ad": "PARALEL PROGRAMLAMA",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301774",
+      "Ad": "MVC TABANLI WEB MİMARİSİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301775",
+      "Ad": "YEŞİL BİLİŞİM",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301776",
+      "Ad": "ÇEVRE VE ENERJİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301777",
+      "Ad": "BLOKZİNCİR TEMELLERİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301778",
+      "Ad": "BÜYÜK VERİ ANALİTİĞİ",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301779",
+      "Ad": "BİLGİSAYARLA GÖRME",
+      "Kredi": "3",
+      "Akts": "4",
+      "MufredatYariyili": 7,
+      "Tur": 1,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301782",
+      "Ad": "KALİTE ve GÜVENCE SİSTEMLERİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 7,
+      "Tur": 2,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301783",
+      "Ad": "MÜHENDİSLİK EKONOMİSİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 7,
+      "Tur": 2,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301784",
+      "Ad": "İŞARET DİLİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 7,
+      "Tur": 2,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301785",
+      "Ad": "DIŞ TİCARET",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 7,
+      "Tur": 2,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301786",
+      "Ad": "TOPLUMA HİZMET UYGULAMALARI",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 7,
+      "Tur": 2,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301787",
+      "Ad": "REKLAMCILIK VE STRATEJİLERİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 7,
+      "Tur": 2,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301788",
+      "Ad": "ARAŞTIRMA VE RAPOR YAZMA TEKNİKLERİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 7,
+      "Tur": 2,
+      "KaynakSayfa": 3
+    },
+    {
+      "Kod": "3301789",
+      "Ad": "MÜHENDİSLİK ETİĞİ",
+      "Kredi": "2",
+      "Akts": "2",
+      "MufredatYariyili": 7,
+      "Tur": 2,
+      "KaynakSayfa": 3
+    }
+  ],
+  "CapProtokolleri": [
+    {
+      "KaynakAnaDal": "Elektrik-Elektronik Mühendisliği",
+      "ZorunluKodlar": [
+        "3301156",
+        "3301351",
+        "3301352",
+        "3301354",
+        "3301452",
+        "3301454",
+        "3301455",
+        "3301456",
+        "3301552",
+        "3301553",
+        "3301651",
+        "3301652",
+        "3301653",
+        "3301654",
+        "3301751",
+        "3301752",
+        "3301753",
+        "3301851",
+        "3301852",
+        "3301853"
+      ],
+      "TeknikSecmeliKontenjanlari": [
+        {
+          "Yariyil": 5,
+          "Adet": 3
+        },
+        {
+          "Yariyil": 6,
+          "Adet": 3
+        },
+        {
+          "Yariyil": 7,
+          "Adet": 2
+        }
+      ],
+      "ProtokolToplamAkts": 135
+    },
+    {
+      "KaynakAnaDal": "Makine Mühendisliği",
+      "ZorunluKodlar": [
+        "3301156",
+        "3301256",
+        "3301258",
+        "3301351",
+        "3301352",
+        "3301353",
+        "3301354",
+        "3301355",
+        "3301357",
+        "3301452",
+        "3301453",
+        "3301454",
+        "3301455",
+        "3301456",
+        "3301551",
+        "3301552",
+        "3301553",
+        "3301651",
+        "3301652",
+        "3301653",
+        "3301654",
+        "3301751",
+        "3301752",
+        "3301753",
+        "3301851",
+        "3301852",
+        "3301853"
+      ],
+      "TeknikSecmeliKontenjanlari": [
+        {
+          "Yariyil": 5,
+          "Adet": 3
+        },
+        {
+          "Yariyil": 6,
+          "Adet": 3
+        },
+        {
+          "Yariyil": 7,
+          "Adet": 3
+        }
+      ],
+      "ProtokolToplamAkts": 171
+    }
+  ]
+}

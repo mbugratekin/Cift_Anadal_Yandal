@@ -1,0 +1,57 @@
+@model CapYandal.Web.Models.OgrenciKayitModel
+@using CapYandal.Web.Data.Entities
+@using CapYandal.Web.Services.DersKaydi
+@{
+    ViewData["Title"] = "Öğrenci ekle";
+    var kaynaklar = (IReadOnlyList<KaynakAnaDal>)ViewBag.KaynakAnaDallar;
+    var protokoller = kaynaklar.Where(x => x.Tur == OgrenciProgramTuru.Cap)
+        .SelectMany(x => ProtokolKatalogu.Atanabilir(new OgrenciProgrami
+        {
+            Tur = x.Tur, KaynakAnaDal = x.Ad, HedefBolum = "Bilgisayar Mühendisliği"
+        }).Select(p => (Kaynak: x.Ad, Protokol: p)))
+        .GroupBy(x => x.Protokol.Surum);
+}
+<section class="account-box registration-box" aria-label="Öğrenci ekleme formu">
+    <form asp-action="Ekle" method="post" class="registration-form">
+        @if(TempData["OgrenciKayitSonucu"] is string result) { <p class="success-notice" role="status">@result</p> }
+        <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+        <div class="registration-grid">
+            <div class="form-field"><label asp-for="OgrenciNo"></label><input class="student-number-cell compact-value" asp-for="OgrenciNo" inputmode="numeric" maxlength="9" autocomplete="off" /><span asp-validation-for="OgrenciNo"></span></div>
+            <div class="form-field"><label asp-for="Ad"></label><input asp-for="Ad" maxlength="100" /><span asp-validation-for="Ad"></span></div>
+            <div class="form-field"><label asp-for="Soyad"></label><input asp-for="Soyad" maxlength="100" /><span asp-validation-for="Soyad"></span></div>
+            <div class="form-field"><label asp-for="KaynakAnaDal"></label><select asp-for="KaynakAnaDal"><option value="">Ana dal seçin</option>@foreach(var source in kaynaklar) { <option value="@source.Ad" data-type="@((int)source.Tur)">@source.Ad</option> }</select><span asp-validation-for="KaynakAnaDal"></span></div>
+            <div class="form-field"><label asp-for="Tur"></label><select asp-for="Tur"><option value="">Seçin</option><option value="1">Çift Anadal</option><option value="2">Yan Dal</option></select><span asp-validation-for="Tur"></span></div>
+            <div class="form-field"><label asp-for="KabulAkademikYilBaslangici"></label><input class="compact-value" asp-for="KabulAkademikYilBaslangici" type="number" min="@ViewBag.EnErkenKabulYili" max="@(DateTime.UtcNow.Year+1)" placeholder="2026" /><span asp-validation-for="KabulAkademikYilBaslangici"></span></div>
+            <div class="form-field"><label asp-for="KabulYariyili"></label><select asp-for="KabulYariyili"><option value="">Seçin</option><option value="1">Güz</option><option value="2">Bahar</option></select><span asp-validation-for="KabulYariyili"></span></div>
+        </div>
+        <fieldset class="registration-protocol">
+            <legend>Doğrulanmış protokol veya ders planı</legend>
+            <div class="form-field"><label asp-for="ProtokolSurumu">İmzalı belge türü ve sürümü</label>
+                <select asp-for="ProtokolSurumu" required>
+                    <option value="">Seçin</option>
+                    @foreach (var grup in protokoller)
+                    {
+                        var protokol = grup.First().Protokol;
+                        <option value="@protokol.Surum" data-source="@string.Join("|", grup.Select(x => x.Kaynak))">@protokol.Ad · @protokol.Tarih</option>
+                    }
+                    <option value="kisisel">İmzalı bireysel plan</option>
+                </select>
+            </div>
+            <div class="form-field"><label asp-for="ProtokolDayanagi">İmzalı belgenin tarih ve kayıt bilgisi</label><input asp-for="ProtokolDayanagi" required maxlength="500" /><span asp-validation-for="ProtokolDayanagi"></span></div>
+            <details id="bireysel-plan" open="@(Model.ProtokolSurumu == "kisisel" ? "open" : null)">
+                <summary>Bireysel plan bilgileri</summary>
+                <div class="form-field"><label asp-for="KisiselPlan.BelgeAdi">Belge adı</label><input asp-for="KisiselPlan.BelgeAdi" maxlength="150" /></div>
+                <div class="form-field"><label asp-for="KisiselPlan.BelgeSurumu">Tarih veya sürüm</label><input asp-for="KisiselPlan.BelgeSurumu" maxlength="80" /></div>
+                <div class="form-field"><label asp-for="KisiselPlan.ToplamAkts">Belgedeki toplam AKTS</label><input asp-for="KisiselPlan.ToplamAkts" inputmode="decimal" /></div>
+                <div class="form-field"><label asp-for="KisiselPlan.ZorunluDersler">Ders kodu | Ders adı | AKTS</label><textarea asp-for="KisiselPlan.ZorunluDersler" rows="4"></textarea></div>
+                <div class="form-field"><label asp-for="KisiselPlan.SecmeliYuvalar">Yarıyıl | teknik veya sosyal | Adet | AKTS</label><textarea asp-for="KisiselPlan.SecmeliYuvalar" rows="2"></textarea></div>
+                <div class="form-field"><label asp-for="KisiselPlan.Muafiyetler">Muafiyet dipnotları</label><textarea asp-for="KisiselPlan.Muafiyetler" rows="2"></textarea></div>
+            </details>
+        </fieldset>
+        <div class="registration-actions">
+            <a asp-controller="Panel" asp-action="Ogrenciler" class="secondary-button">Listeye dön</a>
+            <button type="submit" class="primary-button compact-action">Öğrenciyi ekle</button>
+        </div>
+    </form>
+</section>
+@section Scripts { <script src="~/js/mufredat-secimi.js" asp-append-version="true" defer></script> }

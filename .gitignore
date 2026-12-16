@@ -1,0 +1,40 @@
+# Derleme ve yerel IDE dosyaları
+**/bin/
+**/obj/
+.vs/
+**/.vs/
+*.user
+*.suo
+
+# Yerel çalışma, yedek ve denetim çıktıları
+Yedekler/
+output/
+yayin-*/
+yayin-*.zip
+tmp/
+
+# Sırlar, sertifikalar ve yerel yapılandırma
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+**/secrets.json
+*.pfx
+*.p12
+*.key
+
+# Gelecekteki özel evrak deposu
+**/App_Data/
+
+# Yerel oturum ve test çıktıları
+**/TestResults/
+*.trx
+GIRIS_BILGILERI.html
+Giriş Bilgileri.html
+KULLANICI_TESTI_GIRISLERI.html
+BASLANGIC.html
+
+# Yerel yayın paketleri
+/yayin-*/
+/yayin-*.zip

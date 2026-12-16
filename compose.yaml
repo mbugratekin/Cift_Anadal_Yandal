@@ -1,0 +1,81 @@
+x-app-env: &app-env
+  ConnectionStrings__CapYandal: "Server=db;Database=${CAPYANDAL_DOCKER_DATABASE:-CapYandalDocker};User Id=sa;Password=${MSSQL_SA_PASSWORD:?MSSQL_SA_PASSWORD gerekli};Encrypt=True;TrustServerCertificate=True"
+  Depolama__KokDizin: /data
+  EpostaGonderimi__Etkin: "false"
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?MSSQL_SA_PASSWORD gerekli}
+    volumes:
+      - sql:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+
+  migrate:
+    image: capyandal-migrate:yerel
+    build:
+      context: .
+      target: migrate
+    environment:
+      <<: *app-env
+      Depolama__KokDizin: /tmp/capyandal
+    depends_on:
+      db:
+        condition: service_healthy
+
+  clamav:
+    image: clamav/clamav:stable
+    network_mode: "service:web"
+    restart: unless-stopped
+
+  bootstrap:
+    image: capyandal-bootstrap:yerel
+    profiles: ["kurulum"]
+    build:
+      context: .
+      target: bootstrap
+    environment:
+      <<: *app-env
+      CAP_AKADEMIK_YIL: ${CAP_AKADEMIK_YIL:-2026}
+      CAP_YARIYIL: ${CAP_YARIYIL:-1}
+      CAP_KOORDINATOR_ADI: ${CAP_KOORDINATOR_ADI:-koordinator}
+      CAP_KOORDINATOR_PAROLA: ${CAP_KOORDINATOR_PAROLA:?CAP_KOORDINATOR_PAROLA gerekli}
+      CAP_KOORDINATOR_EPOSTA: ${CAP_KOORDINATOR_EPOSTA:-koordinator@selcuk.edu.tr}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    image: capyandal-web:yerel
+    build:
+      context: .
+      target: web
+    environment:
+      <<: *app-env
+      ASPNETCORE_ENVIRONMENT: Development
+      BelgeTaramasi__ClamAvPort: "3310"
+      ASPNETCORE_URLS: https://+:8080
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /https/localhost.pfx
+      ASPNETCORE_Kestrel__Certificates__Default__Password: ${DOCKER_HTTPS_PASSWORD:?DOCKER_HTTPS_PASSWORD gerekli}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - belgeler:/data
+      - type: bind
+        source: ${DOCKER_HTTPS_CERT:?DOCKER_HTTPS_CERT gerekli}
+        target: /https/localhost.pfx
+        read_only: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  sql:
+  belgeler:

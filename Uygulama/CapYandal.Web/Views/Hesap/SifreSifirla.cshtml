@@ -1,0 +1,24 @@
+@model CapYandal.Web.Models.SifreSifirlamaModel
+@{ ViewData["Title"] = "Yeni şifre belirle"; ViewData["HideAccountNav"] = true; }
+<section class="account-box" aria-labelledby="yeni-parola-basligi">
+    <h1 id="yeni-parola-basligi">Yeni şifre belirle</h1>
+    <partial name="_ParolaKurallari" />
+    <form asp-action="SifreSifirla" method="post" novalidate>
+        <partial name="_TekFormHatasi" />
+        <input asp-for="UserId" type="hidden" />
+        <input asp-for="ResetId" type="hidden" />
+        <input asp-for="Token" type="hidden" />
+        <div class="form-field">
+            <label asp-for="YeniParola"></label>
+            <input type="password" id="YeniParola" name="YeniParola" autocomplete="new-password" minlength="8" aria-describedby="parola-kurallari" />
+        </div>
+        <div class="form-field">
+            <label asp-for="YeniParolaTekrar"></label>
+            <input type="password" id="YeniParolaTekrar" name="YeniParolaTekrar" autocomplete="new-password" minlength="8" aria-describedby="parola-kurallari" />
+        </div>
+        <partial name="_ParolaGoster" model='@("YeniParola YeniParolaTekrar")' />
+        <button type="submit" class="primary-button">Şifreyi yenile</button>
+        <a class="password-return" asp-action="Giris">Girişe dön</a>
+    </form>
+</section>
+@section Scripts { <script src="~/js/password-visibility.js" asp-append-version="true" defer></script> }
